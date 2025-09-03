@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal do Cliente – Início</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="navbar container">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>Portal do Cliente</span>
+      </div>
+      <nav class="nav-links">
+        <a class="active" href="index.html">Início</a>
+        <a href="form.html">Formulário KPIs</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <h1>Bem-vindo ao Portal do Cliente</h1>
+    <p>Gerencie seus KPIs de Alimentação de forma simples e rápida.</p>
+  </section>
+
+  <section class="container grid cols-2">
+    <div class="card">
+      <h3>📊 KPIs de Alimentação</h3>
+      <p>Acompanhe os registros e mantenha seus dados sempre atualizados.</p>
+      <a class="btn primary" href="form.html">Abrir Formulário</a>
+    </div>
+
+    <div class="card">
+      <h3>ℹ️ Sobre o Portal</h3>
+      <p>Este portal foi criado para facilitar o registro e envio de informações para a sua equipe.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © <span id="year"></span> Portal do Cliente. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

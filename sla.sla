@@ -1,0 +1,41 @@
+function doPost(e) {
+  try {
+    // 👉 ID da sua planilha (pegue na URL do Google Sheets)
+    var ss = SpreadsheetApp.openById("SEU_ID_DA_PLANILHA");
+    var sheet = ss.getSheetByName("Alimentacao");
+
+    // Pega os dados enviados do formulário
+    var obra = e.parameter.obra || "";
+    var data = e.parameter.data || "";
+    var total = e.parameter.total || "";
+
+    // --- Se você tiver colaboradores dinâmicos, eles vão vir como arrays ---
+    var colaboradores = e.parameter["colaborador[]"] || [];
+    var funcoes = e.parameter["funcao[]"] || [];
+    var refeicoes = e.parameter["refeicoes[]"] || [];
+
+    // Garante que sejam arrays
+    if (!Array.isArray(colaboradores)) colaboradores = [colaboradores];
+    if (!Array.isArray(funcoes)) funcoes = [funcoes];
+    if (!Array.isArray(refeicoes)) refeicoes = [refeicoes];
+
+    // Para cada colaborador, insere uma linha na planilha
+    for (var i = 0; i < colaboradores.length; i++) {
+      sheet.appendRow([
+        new Date(),         // Data/hora do envio
+        obra,               // Nome da obra
+        data,               // Data escolhida no formulário
+        total,              // Total de refeições
+        colaboradores[i],   // Nome do colaborador
+        funcoes[i],         // Função
+        refeicoes[i]        // Quantidade de refeições
+      ]);
+    }
+
+    return ContentService.createTextOutput("OK")
+           .setMimeType(ContentService.MimeType.TEXT);
+  } catch (err) {
+    return ContentService.createTextOutput("Erro: " + err.message)
+           .setMimeType(ContentService.MimeType.TEXT);
+  }
+}

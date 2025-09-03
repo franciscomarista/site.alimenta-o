@@ -26,7 +26,7 @@
   </section>
 
   <section class="container card">
-    <form id="kpiForm" class="form">
+    <form id="alimentacaoForm" class="form">
       <div class="row cols-3">
         <div class="field">
           <label for="obra">Obra</label>
@@ -77,5 +77,38 @@
 
   <script src="assets/config.js"></script>
   <script src="assets/form.js"></script>
+
+  <!-- 👇 Script final de envio para Planilha + WhatsApp -->
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/SEU_SCRIPT_ID/exec";
+    const form = document.getElementById("alimentacaoForm");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+
+      const data = document.getElementById("data").value;
+      const refeicao = document.getElementById("total").value; // aqui você pode mudar se quiser usar "refeicao"
+      const descricao = document.getElementById("obra").value; // exemplo, use "obra" como descrição extra
+
+      fetch(scriptURL, { method: "POST", body: new FormData(form)})
+        .then(response => response.text())
+        .then(result => {
+          if (result.includes("OK")) {
+            const telefone = "55SEUNUMEROAQUI"; // ex: 5511999999999
+            const mensagem = `🍽️ Registro de Alimentação%0A📅 Data: ${data}%0A🍲 Refeições: ${refeicao}%0A🏗️ Obra: ${descricao}`;
+            const url = `https://wa.me/${telefone}?text=${mensagem}`;
+            window.open(url, "_blank");
+
+            alert("✅ Dados enviados para a planilha e WhatsApp!");
+            form.reset();
+          } else {
+            alert("⚠️ Erro ao salvar na planilha: " + result);
+          }
+        })
+        .catch(error => {
+          alert("❌ Erro ao enviar: " + error.message);
+        });
+    });
+  </script>
 </body>
 </html>

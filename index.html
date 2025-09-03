@@ -67,6 +67,19 @@
     </div>
   </section>
 
+  
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/SEU_SCRIPT_ID/exec";
+    const form = document.querySelector(".kpi-card form");
+  
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      fetch(scriptURL, { method: "POST", body: new FormData(form)})
+        .then(response => alert("Dados enviados com sucesso!"))
+        .catch(error => alert("Erro ao enviar: " + error.message));
+    });
+  </script>
+  
 
   <script src="assets/main.js"></script>
 </body>

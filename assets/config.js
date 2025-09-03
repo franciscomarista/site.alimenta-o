@@ -8,7 +8,7 @@
  * Dica: no Apps Script, publique como Web App: Deploy > New Deployment > type Web App > Execute as: Me > Anyone with link.
  */
 const SETTINGS = {
-  WHATSAPP_PHONE: "5500000000000",
+  WHATSAPP_PHONE: "43991795801",
   GAS_SHEET_URL: "https://script.google.com/macros/s/SEU-WEB-APP-SHEET/exec",
   GAS_DOCS_URL:  "https://script.google.com/macros/s/SEU-WEB-APP-DOCS/exec"
 };

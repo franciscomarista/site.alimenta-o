@@ -22,5 +22,7 @@
   document.getElementById('demoLink').addEventListener('click', (e)=>{
     e.preventDefault();
     alert('Este link pode apontar para outra página do seu portal. Personalize conforme necessário.');
+
+    
   });
 })();
