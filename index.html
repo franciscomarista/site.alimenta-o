@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal do Cliente – KPIs & Alimentação</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="navbar container">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>Portal do Cliente</span>
+      </div>
+      <nav class="nav-links">
+        <a class="active" href="index.html">Dashboard</a>
+        <a href="form.html">Formulário KPIs</a>
+        <a href="#" id="demoLink">Outras Páginas</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <h1>Visão Geral</h1>
+    <p>KPIs de Alimentação e Atalhos Rápidos.</p>
+  </section>
+
+  <section class="container grid cols-3">
+    <div class="card">
+      <div class="kpi">
+        <div>
+          <div class="meta">Refeições Hoje</div>
+          <div class="value" id="kpiHoje">—</div>
+        </div>
+        <a class="btn primary" href="form.html">Adicionar</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kpi">
+        <div>
+          <div class="meta">Total no Mês</div>
+          <div class="value" id="kpiMes">—</div>
+        </div>
+        <a class="btn" href="form.html">Registrar</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kpi">
+        <div>
+          <div class="meta">Obras Ativas</div>
+          <div class="value" id="kpiObras">—</div>
+        </div>
+        <a class="btn" href="form.html#obra">Nova Obra</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container card" style="margin-top:20px">
+    <h3 style="margin:0 0 12px">Atalhos de KPI Alimentação</h3>
+    <div class="actions">
+      <a class="btn primary" href="form.html">Novo Lançamento</a>
+      <a class="btn" href="form.html#colaboradores">Gerenciar Colaboradores</a>
+      <a class="btn warn" href="form.html#enviar">Enviar para Planilha</a>
+    </div>
+  </section>
+
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

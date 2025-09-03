@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulário – KPI Alimentação</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="navbar container">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>Portal do Cliente</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Dashboard</a>
+        <a class="active" href="form.html">Formulário KPIs</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <h1>Formulário KPI – Alimentação</h1>
+    <p>Preencha os dados de obra, data, total de refeições e equipe. Use “Adicionar mais” para incluir mais colaboradores.</p>
+  </section>
+
+  <section class="container card">
+    <form id="kpiForm" class="form">
+      <div class="row cols-3">
+        <div class="field">
+          <label for="obra">Obra</label>
+          <input id="obra" name="obra" placeholder="Ex.: Obra Centro Logístico" required />
+        </div>
+        <div class="field">
+          <label for="data">Data</label>
+          <input id="data" type="date" name="data" required />
+        </div>
+        <div class="field">
+          <label for="total">Total de Refeições</label>
+          <input id="total" name="total" type="number" min="0" step="1" required />
+        </div>
+      </div>
+
+      <h3 id="colaboradores" style="margin:8px 0 4px">Colaboradores</h3>
+      <div class="table-like" id="collTable">
+        <div class="t-head">
+          <div>Colaborador</div>
+          <div>Função (auto)</div>
+          <div>Refeições</div>
+          <div></div>
+        </div>
+        <!-- Rows injected by JS -->
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="addRowBtn">Adicionar mais</button>
+      </div>
+
+      <div class="row cols-2" id="enviar">
+        <button type="submit" class="btn primary">Enviar</button>
+        <button type="button" class="btn" id="previewBtn">Pré-visualizar WhatsApp</button>
+      </div>
+
+      <small style="color:var(--muted)">
+        • Envio para WhatsApp abre o app com mensagem pronta.<br/>
+        • Envio para Google usa um endpoint do Google Apps Script. Configure as URLs no arquivo <b>assets/config.js</b>.
+      </small>
+    </form>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    © <span id="year"></span> Portal do Cliente. Todos os direitos reservados.
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/form.js"></script>
+</body>
+</html>
